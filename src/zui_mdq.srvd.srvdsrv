@@ -1,0 +1,5 @@
+@EndUserText.label: 'Master Data Quality servisi'
+define service ZUI_MDQ {
+  expose ZC_MDQ_CheckSummary as CheckSummary;
+  expose ZC_MDQ_Finding      as Finding;
+}

@@ -1,0 +1,42 @@
+managed implementation in class zbp_r_mdq_findtp unique;
+strict ( 2 );
+
+define behavior for ZR_MDQ_FindTP alias Finding
+persistent table zmdq_find
+lock master
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  internal update;
+
+  field ( readonly ) CheckId, ObjectId, ObjectType, ObjectName, ProblemText,
+                     Status, StatusText, StatusCriticality, Responsible, Note,
+                     FirstSeen, LastSeen, ClosedAt,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  action ( features : instance ) assignToMe     result [1] $self;
+  action ( features : instance ) markOutOfScope parameter ZA_MDQ_NoteParam result [1] $self;
+  action addNote parameter ZA_MDQ_NoteParam result [1] $self;
+
+  validation validateNote on save { field Status, Note; }
+
+  mapping for zmdq_find
+  {
+    CheckId            = check_id;
+    ObjectId           = object_id;
+    ObjectType         = object_type;
+    ObjectName         = object_name;
+    ProblemText        = problem_text;
+    Status             = status;
+    Responsible        = responsible;
+    Note               = note;
+    FirstSeen          = first_seen;
+    LastSeen           = last_seen;
+    ClosedAt           = closed_at;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

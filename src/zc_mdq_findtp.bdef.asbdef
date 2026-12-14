@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_MDQ_FindTP alias Finding
+use etag
+{
+  use action assignToMe;
+  use action markOutOfScope;
+  use action addNote;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'MDQ - Bulgu takibi servisi'
+define service ZUI_MDQ_FIND {
+  expose ZC_MDQ_FindTP as Finding;
+}
